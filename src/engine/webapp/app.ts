@@ -81,7 +81,8 @@ export function redirect(location: string): HttpResponse {
  */
 export function findExecutableScript(html: string): string[] {
   const found: string[] = [];
-  for (const m of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) found.push(m[1].trim() || m[0]);
+  // Nama tag berakhir di spasi, "/" atau ">", jadi "</script >" juga menutup script.
+  for (const m of html.matchAll(/<script(?=[\s/>])[^>]*>([\s\S]*?)<\/script(?=[\s/>])[^>]*>/gi)) found.push(m[1].trim() || m[0]);
   for (const m of html.matchAll(/<[a-z][^>]*\s(on[a-z]+)\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi)) found.push(`${m[1]}=${m[2].replace(/^["']|["']$/g, "")}`);
   for (const m of html.matchAll(/(?:href|src)\s*=\s*["']?\s*javascript:([^"'>\s]+)/gi)) found.push(`javascript:${m[1]}`);
   return found;
