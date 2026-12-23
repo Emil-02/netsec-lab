@@ -250,10 +250,10 @@ export function NetworkCanvas() {
         onNodeClick={(_, node) => selectDevice(node.id)}
         onPaneClick={() => selectDevice(null)}
         fitView
-        fitViewOptions={{ padding: 0.25 }}
+        fitViewOptions={{ padding: "10%" }}
         minZoom={0.3}
         maxZoom={2}
-        colorMode="dark"
+        forceColorMode="dark"
         nodesConnectable={false}
       >
         <Background color="#1f2a40" gap={24} />
